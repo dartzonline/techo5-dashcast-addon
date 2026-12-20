@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1
+
+- Fix: `jq: Could not open file /data/options.json: Permission denied`. The container now starts
+  as root to read the add-on options, then drops to uid 65534 with `setpriv` before starting
+  dashcast.
+
 ## 1.0.0 — initial release
 
 - Wraps the upstream `ghcr.io/huskerminion/techo5-dashcast:latest` image.

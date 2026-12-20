@@ -17,8 +17,9 @@ RUN set -eux; \
 COPY run.sh /run.sh
 RUN chmod 0755 /run.sh
 
-# Match the upstream image's unprivileged user; see the note in its Dockerfile.
-USER 65534:65534
+# Stay root at start: Home Assistant makes /data/options.json readable by root only.
+# run.sh reads it, then drops to the upstream's unprivileged user (65534) with setpriv
+# before starting dashcast, so Chrome and the page code still never run as root.
 ENV HOME=/tmp
 ENV LISTEN=:9555
 EXPOSE 9555

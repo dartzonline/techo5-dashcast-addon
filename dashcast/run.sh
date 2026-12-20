@@ -51,4 +51,4 @@ if [[ -n "$pages" ]]; then
 fi
 
 echo "dashcast starting: HA_URL=$HA_URL LISTEN=${LISTEN:-:9555}"
-exec /usr/local/bin/dashcast
+exec setpriv --reuid=65534 --regid=65534 --clear-groups /usr/local/bin/dashcast

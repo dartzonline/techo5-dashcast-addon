@@ -1,5 +1,5 @@
 name: Dashcast
-version: "1.0.0"
+version: "1.0.1"
 slug: dashcast
 description: Stream Home Assistant dashboards (and chosen web pages) to TECHO5 Echo Show devices.
 url: https://github.com/HuskerMinion/techo5/tree/main/dashcast
