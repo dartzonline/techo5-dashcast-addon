@@ -1,0 +1,36 @@
+name: Dashcast
+version: "1.0.0"
+slug: dashcast
+description: Stream Home Assistant dashboards (and chosen web pages) to TECHO5 Echo Show devices.
+url: https://github.com/HuskerMinion/techo5/tree/main/dashcast
+arch:
+  - amd64
+  - aarch64
+
+# Boot behavior
+init: false
+startup: services
+boot: auto
+
+# dashcast listens on 9555 inside the container; expose it on the host so
+# Echo Show devices on your LAN can connect at <HA-host>:9555.
+ports:
+  9555/tcp: 9555
+ports_description:
+  9555/tcp: Dashcast listener (Echo Show devices connect here)
+
+# Options exposed in the Home Assistant add-on UI.
+options:
+  ha_url: http://homeassistant:8123
+  ha_token: ""
+  dashcast_key: ""
+  warm_for: 5m
+  warm_count: 4
+  pages: ""
+schema:
+  ha_url: url
+  ha_token: password
+  dashcast_key: password
+  warm_for: str
+  warm_count: int(1,16)
+  pages: str?
